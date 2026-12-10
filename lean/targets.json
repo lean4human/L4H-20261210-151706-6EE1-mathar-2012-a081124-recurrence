@@ -24,6 +24,30 @@
           "value": "该递推式由前三项 $1,2,4$ 确定整个二项变换数列。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum is defined at n=0, where the only summand is 1. The first recurrence instance is n=3, where the oldest term is a(0).",
+        "correspondence": {
+          "conclusion": "The four-term integer expression is zero. Its coefficients are 2, −4, 2−n and n−1 in the order shown by the source.",
+          "correspondence": "The natural-valued sequence is local to the target. Lean casts evaluated sequence terms and the coefficient variable to integers before signed operations.",
+          "definitions": "Finset.range (n + 1) sums from zero through n. Natural division by two gives the required floor before taking the factorial.",
+          "hypotheses": "The sole bound is 3 ≤ n on a natural index. The frozen statement explains the starting index omitted by OEIS.",
+          "reviewer": "site-review-Kdp809Fd9soO9W33Db6nMjb8EJk59ria7-zxf-TaQ1s",
+          "scope": "The target is the full A081124 recurrence on nonnegative sequence indices. A084261 and the stated generating and asymptotic formulas are outside its scope.",
+          "source_statement": "The defining sum and Mathar’s dated conjecture are at lines 234 and 238 of the archived OEIS A081124 FORMULA field."
+        },
+        "dependencies": "The target uses only Mathlib notation and definitions. The separate Solution imports the pinned Trureturing module and applies its theorem result.",
+        "domains": "The summation indices and sequence values are natural numbers. The coefficients, signed operations and equation are over the integers.",
+        "evidence": {
+          "audit_sha256": "952187151196bfcc0504c882bb335894079a20130f0166fd35617601d681630f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0619d9d818eead4a4c80894e01ba0f7823e40edb9f089e11814aadf6377d50a2"
+        },
+        "nonvacuity": "The bound is inhabited by n=3 and every subsequent natural number, and the finite sum defines each required sequence value directly.",
+        "preparer": "site-publication-106907ceeff2c4c9b2feb27faa140644c6666677",
+        "reviewer": "site-review-Kdp809Fd9soO9W33Db6nMjb8EJk59ria7-zxf-TaQ1s",
+        "source_sha256": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d",
+        "target_digest": "ffdd86fba792f3ee65b4dfc3cf1cf6bc242f86fe849aa154f0813739c896b69f"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "106907ceeff2c4c9b2feb27faa140644c6666677",
         "sha256": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ffdd86fba792f3ee65b4dfc3cf1cf6bc242f86fe849aa154f0813739c896b69f"
     }
   }
