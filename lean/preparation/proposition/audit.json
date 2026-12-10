@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the only index is k=0, yielding 1. For every n the endpoint k=n is included by range (n + 1).",
+      "clause": "sequence-definition",
+      "conclusion": "Lean’s local a gives exactly the sequence values defined on the first FORMULA line of the saved OEIS A081124 entry.",
+      "definitions": "The summand is the natural binomial coefficient n choose k multiplied by the factorial of the natural quotient k divided by two.",
+      "dependencies": "The definition uses Finset.range and Finset summation, Nat.choose, natural division and Nat.factorial from Mathlib.",
+      "hypotheses": "The sum requires only that n be a natural number. The bound three applies to the separate recurrence, after this definition.",
+      "nonvacuity": "For every natural n the range contains zero, and each factorial and binomial coefficient has a definite natural value.",
+      "quantifiers": "The local sequence is defined for every natural n, and k ranges over the complete finite interval from zero through n.",
+      "scope_and_credit": "This is the definition of OEIS A081124, whose entry credits Paul Barry. Mathar is credited for the dated recurrence conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=3 the oldest index is exactly zero. For n<3 the implication asks for no recurrence identity.",
+      "clause": "quantifier-and-onset",
+      "conclusion": "All four required sequence terms are defined at every index satisfying the premise, and the equation is asserted throughout that range.",
+      "definitions": "The expression a(n−j) uses natural subtraction for j=0, 1, 2 and 3. On the required range these are ordinary nonnegative indices.",
+      "dependencies": "The endpoint interpretation uses the OEIS offset zero, the four displayed shifts and Lean’s natural order and subtraction.",
+      "hypotheses": "The frozen manuscript discloses the implicit starting index in OEIS. The bound 3 ≤ n is the sole restriction on the recurrence index.",
+      "nonvacuity": "The premise is met at n=3 and at every greater natural index, so it supplies infinitely many instances.",
+      "quantifiers": "Lean universally quantifies over the natural index n and requires the recurrence at each n for which 3 ≤ n.",
+      "scope_and_credit": "Mathar’s FORMULA line omits an explicit onset. The manuscript records the interpretation using only indices in the source sequence domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the coefficient 2−n is −1 in the integers. The index n−3 is separately formed as the natural index zero.",
+      "clause": "signed-operations",
+      "conclusion": "Subtraction in the outer expression and in the coefficients 2−n and n−1 is integer subtraction, preserving the source’s signed arithmetic.",
+      "definitions": "Each a-value is produced in the natural numbers and then cast to ℤ. Each occurrence of n in a signed coefficient is similarly cast.",
+      "dependencies": "The Lean casts and the integer ring operations are available from Mathlib. The statement adds no arithmetic axioms.",
+      "hypotheses": "The hypothesis 3 ≤ n concerns the natural index. No positivity premise restricts the coefficients or the integer equality.",
+      "nonvacuity": "Every natural number and every finite-sum value has an integer cast, which imposes no additional condition on an admissible index.",
+      "quantifiers": "The integer arithmetic applies at every eligible natural n, irrespective of the sign of any coefficient.",
+      "scope_and_credit": "The signed interpretation matches Mathar’s displayed coefficients. The frozen manuscript explicitly records the ring for the calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equation begins at n=3 and includes it. There the third coefficient is −1 and the last coefficient is 2.",
+      "clause": "four-term-equation",
+      "conclusion": "The Lean equation has right side zero and coefficients 2, −4, 2−n and n−1. The source coefficient −n+2 is the same integer as 2−n.",
+      "definitions": "The four occurrences of a use the same inclusive binomial sum evaluated at consecutive indices n through n−3.",
+      "dependencies": "The frozen proposition states the equality directly over Mathlib. The fixed Trureturing result supplies the matching positive proof.",
+      "hypotheses": "The single hypothesis 3 ≤ n keeps each of the four required sequence indices in the domain given by OEIS.",
+      "nonvacuity": "The first applicable instance uses the defined values a(3), a(2), a(1) and a(0). Every larger instance also uses defined values.",
+      "quantifiers": "For each natural n with 3 ≤ n, the conclusion is the same recurrence identity. This covers every eligible index.",
+      "scope_and_credit": "The identity is attributed to Mathar’s 24 November 2012 conjecture. The saved prior-solution is Trureturing’s proof of the entire A081124 recurrence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0619d9d818eead4a4c80894e01ba0f7823e40edb9f089e11814aadf6377d50a2",
+  "repository": "lean4human/L4H-20261210-151706-6EE1-mathar-2012-a081124-recurrence",
+  "reviewer_operation": "site-review-Kdp809Fd9soO9W33Db6nMjb8EJk59ria7-zxf-TaQ1s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored definition, natural-index onset, integer arithmetic and four-term conclusion cover the complete dated OEIS A081124 recurrence. The defining sum ranges over all binomial indices. OEIS leaves the onset implicit, and three is the least natural index for which all four sequence terms are defined. The generating function and asymptotic statements are separate formulas, and the cross-listed A084261 conjecture has a different sum and final coefficient.",
+  "source_digest": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d",
+  "target_id": "proposition"
+}

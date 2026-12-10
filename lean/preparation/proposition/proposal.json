@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $n$, define the natural-valued sequence by the inclusive sum\n$$\na(n)=\\sum_{k=0}^{n}\\binom{n}{k}\\left\\lfloor k/2\\right\\rfloor\\,!.\n$$",
+      "id": "sequence-definition",
+      "lean_fragment": "let a (n : ℕ) : ℕ := ∑ k ∈ range (n + 1), n.choose k * (k / 2).factorial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS conjecture leaves the starting index implicit. The bound $n\\ge 3$ makes all four sequence indices nonnegative.",
+      "id": "quantifier-and-onset",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is evaluated in $\\mathbb{Z}$, with $n$ and the sequence values viewed as integers.",
+      "id": "signed-operations",
+      "lean_fragment": "2 * (a n : ℤ) - 4 * (a (n - 1) : ℤ) + (2 - (n : ℤ)) * (a (n - 2) : ℤ) +\n      ((n : ℤ) - 1) * (a (n - 3) : ℤ) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every natural number $n\\ge 3$, the sequence defined below satisfies\n$$\n2a(n)-4a(n-1)+(2-n)a(n-2)+(n-1)a(n-3)=0.\n$$",
+      "id": "four-term-equation",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n →\n    2 * (a n : ℤ) - 4 * (a (n - 1) : ℤ) + (2 - (n : ℤ)) * (a (n - 2) : ℤ) +\n      ((n : ℤ) - 1) * (a (n - 3) : ℤ) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-106907ceeff2c4c9b2feb27faa140644c6666677",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the inclusive binomial sum and states the signed recurrence for every natural index from three onward. The cited Trureturing theorem covers that entire target.",
+      "credit": "Paul Barry created OEIS A081124. R. J. Mathar posed the recurrence conjecture in its FORMULA field on 24 November 2012. Trureturing later proved the complete recurrence in D5.S1.Recurrence.MatharA081124.result.",
+      "motivation": "This four-term recurrence determines the binomial transform from its first three values 1, 2 and 4.",
+      "statement": "Prove that for every natural number $n\\ge 3$, the sequence defined below satisfies\n$$\n2a(n)-4a(n-1)+(2-n)a(n-2)+(n-1)a(n-3)=0.\n$$",
+      "title": "Mathar’s recurrence conjecture for OEIS A081124"
+    },
+    "zh": {
+      "contribution": "冻结命题采用包含两个端点的二项求和，并对从三开始的每个自然数指标断言整数递推等式。所引固定定理覆盖全部指标。",
+      "credit": "Paul Barry 创建 OEIS A081124。R. J. Mathar 于 2012 年 11 月 24 日在 FORMULA 栏提出递推猜想。Trureturing 的 D5.S1.Recurrence.MatharA081124.result 后来证明了完整递推式。",
+      "motivation": "这个四项递推式可由初值 1、2、4 确定该二项变换数列。",
+      "statement": "证明下述数列对每个自然数 $n\\ge 3$ 都满足\n$$\n2a(n)-4a(n-1)+(2-n)a(n-2)+(n-1)a(n-3)=0.\n$$",
+      "title": "Mathar 关于 OEIS A081124 数列的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-151706-6EE1-mathar-2012-a081124-recurrence",
+  "review_scope": {
+    "boundary_cases": "The sum is defined at n=0, where the only summand is 1. The first recurrence instance is n=3, where the oldest term is a(0).",
+    "correspondence": {
+      "conclusion": "The four-term integer expression is zero. Its coefficients are 2, −4, 2−n and n−1 in the order shown by the source.",
+      "correspondence": "The natural-valued sequence is local to the target. Lean casts evaluated sequence terms and the coefficient variable to integers before signed operations.",
+      "definitions": "Finset.range (n + 1) sums from zero through n. Natural division by two gives the required floor before taking the factorial.",
+      "hypotheses": "The sole bound is 3 ≤ n on a natural index. The frozen statement explains the starting index omitted by OEIS.",
+      "reviewer": "site-review-Kdp809Fd9soO9W33Db6nMjb8EJk59ria7-zxf-TaQ1s",
+      "scope": "The target is the full A081124 recurrence on nonnegative sequence indices. A084261 and the stated generating and asymptotic formulas are outside its scope.",
+      "source_statement": "The defining sum and Mathar’s dated conjecture are at lines 234 and 238 of the archived OEIS A081124 FORMULA field."
+    },
+    "dependencies": "The target uses only Mathlib notation and definitions. The separate Solution imports the pinned Trureturing module and applies its theorem result.",
+    "domains": "The summation indices and sequence values are natural numbers. The coefficients, signed operations and equation are over the integers.",
+    "nonvacuity": "The bound is inhabited by n=3 and every subsequent natural number, and the finite sum defines each required sequence value directly.",
+    "preparer": "site-publication-106907ceeff2c4c9b2feb27faa140644c6666677",
+    "reviewer": "site-review-Kdp809Fd9soO9W33Db6nMjb8EJk59ria7-zxf-TaQ1s",
+    "source_sha256": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d",
+    "target_digest": "ffdd86fba792f3ee65b4dfc3cf1cf6bc242f86fe849aa154f0813739c896b69f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A081124, FORMULA, first line for the defining binomial sum and R. J. Mathar’s recurrence conjecture dated 24 November 2012.",
+    "path": "README.md",
+    "prior_credit": "Paul Barry created OEIS A081124. R. J. Mathar proposed the recurrence on 24 November 2012. Trureturing proves the complete recurrence in D5.S1.Recurrence.MatharA081124.result for the defining sum and all natural numbers $n\\ge 3$.",
+    "revision": "106907ceeff2c4c9b2feb27faa140644c6666677",
+    "sha256": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d"
+  },
+  "source_digest": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d",
+  "sources": {
+    "README.md": {
+      "sha256": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℕ := ∑ k ∈ range (n + 1), n.choose k * (k / 2).factorial\n  ∀ n : ℕ, 3 ≤ n →\n    2 * (a n : ℤ) - 4 * (a (n - 1) : ℤ) + (2 - (n : ℤ)) * (a (n - 2) : ℤ) +\n      ((n : ℤ) - 1) * (a (n - 3) : ℤ) = 0\n",
+    "state": "preparing",
+    "target_digest": "ffdd86fba792f3ee65b4dfc3cf1cf6bc242f86fe849aa154f0813739c896b69f"
+  },
+  "target_id": "proposition"
+}
