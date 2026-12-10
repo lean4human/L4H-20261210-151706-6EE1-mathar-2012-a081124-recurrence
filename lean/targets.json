@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-151706-6EE1-mathar-2012-a081124-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every natural number $n\\ge 3$, the sequence defined below satisfies\n$$\n2a(n)-4a(n-1)+(2-n)a(n-2)+(n-1)a(n-3)=0.\n$$",
+          "title": "Mathar’s recurrence conjecture for OEIS A081124",
+          "value": "The recurrence determines the entire binomial transform from its first three values $1,2,4$."
+        },
+        "zh": {
+          "statement": "证明下述数列对每个自然数 $n\\ge 3$ 都满足\n$$\n2a(n)-4a(n-1)+(2-n)a(n-2)+(n-1)a(n-3)=0.\n$$",
+          "title": "Mathar 关于 OEIS A081124 数列的递推猜想",
+          "value": "该递推式由前三项 $1,2,4$ 确定整个二项变换数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A081124, FORMULA, first line for the defining binomial sum and R. J. Mathar’s recurrence conjecture dated 24 November 2012.",
+        "path": "README.md",
+        "prior_credit": "Paul Barry created OEIS A081124. R. J. Mathar proposed the recurrence on 24 November 2012. Trureturing proves the complete recurrence in D5.S1.Recurrence.MatharA081124.result for the defining sum and all natural numbers $n\\ge 3$.",
+        "revision": "106907ceeff2c4c9b2feb27faa140644c6666677",
+        "sha256": "93e07c050c862c9c89f166e81bdd0b4e6c0a2a9ee7f5d366441a3c3e23ede36d"
+      },
+      "state": "preparing",
+      "target_digest": "ffdd86fba792f3ee65b4dfc3cf1cf6bc242f86fe849aa154f0813739c896b69f"
+    }
+  }
 }
